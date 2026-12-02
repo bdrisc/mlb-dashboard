@@ -1,0 +1,57 @@
+name: Hub checks
+on:
+  push:
+  pull_request:
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-dev.txt
+      - run: pytest -q
+      - run: DATABASE_URL=sqlite:///./ci_mlb_hub.db python -m app.cli init-db
+      - run: DATABASE_URL=sqlite:///./ci_mlb_hub.db python -m app.cli seed
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: node --experimental-strip-types --test tests/*.test.mjs
+      - run: npm run build
+      - name: Verify isolated public-review build with synthetic fixture
+        run: |
+          mkdir -p .public-review/review-data
+          printf '{"status":"LOCAL_REVIEW_ONLY","publication_approved":false}' > .public-review/review-data/review-manifest.json
+          npm run build -- --mode public-review
+          test -f dist-public-review/review-data/review-manifest.json
+          test ! -e dist/review-data
+          npm run build
+          test ! -e dist/review-data
+      - name: Build public report-only edition without review data
+        run: |
+          python -c "import json; from pathlib import Path; a=json.loads(Path('../backend/app/public_dashboard_manifest.json').read_text()); b=json.loads(Path('src/publicReportManifest.json').read_text()); assert b=={'edition':a['edition'],'records':[{k:r[k] for k in ('role','mlbam_id','name','season')} for r in a['records']]}"
+          npm run build -- --mode public-reports
+          test -f dist-public-reports/index.html
+          test ! -e dist-public-reports/review-data
+          test ! -e dist-public-reports/robots.txt
+          python -c "from pathlib import Path; p=Path('dist-public-reports'); assert all(f.suffix in ('.html','.css','.js') for f in p.rglob('*') if f.is_file())"
+      - name: Full public release build fails closed without archive
+        if: ${{ hashFiles('frontend/public-release/snapshot.json.gz') == '' }}
+        run: |
+          if npm run build:public-full; then exit 1; fi
+          test ! -e dist-public-full
+      - name: Verify explicit full public release archive and build
+        if: ${{ hashFiles('frontend/public-release/snapshot.json.gz') != '' }}
+        run: npm run build:public-full

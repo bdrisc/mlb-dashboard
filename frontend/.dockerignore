@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dist-public-review/
+.public-review/
+.public-review-tmp-*/
+.env
+.env.*
+
+dist-public-reports/
+
+.public-release-generated/
+dist-public-full/
+public-release/

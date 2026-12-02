@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mlb
+      POSTGRES_PASSWORD: mlb_local_only
+      POSTGRES_DB: mlb_hub
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mlb -d mlb_hub"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  api:
+    build: ./backend
+    ports: ["127.0.0.1:8002:8000"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://mlb:mlb_local_only@db:5432/mlb_hub
+      HUB_PUBLIC_SUMMARY_PREVIEW: ${HUB_PUBLIC_SUMMARY_PREVIEW:-0}
+      HUB_PRIVATE_EMBED: ${HUB_PRIVATE_EMBED:-0}
+      HUB_EDITION: ${HUB_EDITION:-private}
+      HUB_PRIVATE_MANIFEST: /code/local_data/dashboard_manifest.json
+      HUB_PITCHER_BROWSER_URL: ${HUB_PITCHER_BROWSER_URL:-http://127.0.0.1:8080}
+      HUB_HITTER_BROWSER_URL: ${HUB_HITTER_BROWSER_URL:-http://127.0.0.1:8081}
+      CORS_ORIGINS: http://localhost:5174,http://127.0.0.1:5174
+    volumes:
+      - ./backend/local_data:/code/local_data:ro
+    depends_on:
+      db:
+        condition: service_healthy
+  web:
+    build: ./frontend
+    ports: ["127.0.0.1:5174:5173"]
+    environment:
+      VITE_API_URL: http://localhost:8002
+    depends_on: [api]
+volumes:
+  pgdata:

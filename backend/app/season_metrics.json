@@ -1,0 +1,825 @@
+{
+  "hitter": [
+    {
+      "key": "count_pa",
+      "label": "PA",
+      "group": "Workload",
+      "format": "int",
+      "source": "dashboard_counts"
+    },
+    {
+      "key": "count_ab",
+      "label": "AB",
+      "group": "Workload",
+      "format": "int",
+      "source": "dashboard_counts"
+    },
+    {
+      "key": "count_h",
+      "label": "H",
+      "group": "Workload",
+      "format": "int",
+      "source": "dashboard_counts"
+    },
+    {
+      "key": "count_hr",
+      "label": "HR",
+      "group": "Workload",
+      "format": "int",
+      "source": "dashboard_counts"
+    },
+    {
+      "key": "count_double",
+      "label": "2B",
+      "group": "Workload",
+      "format": "int",
+      "source": "dashboard_counts"
+    },
+    {
+      "key": "count_triple",
+      "label": "3B",
+      "group": "Workload",
+      "format": "int",
+      "source": "dashboard_counts"
+    },
+    {
+      "key": "count_bb",
+      "label": "BB",
+      "group": "Workload",
+      "format": "int",
+      "source": "dashboard_counts"
+    },
+    {
+      "key": "count_so",
+      "label": "SO",
+      "group": "Workload",
+      "format": "int",
+      "source": "dashboard_counts"
+    },
+    {
+      "key": "count_bbe",
+      "label": "BBE",
+      "group": "Workload",
+      "format": "int",
+      "source": "dashboard_counts"
+    },
+    {
+      "key": "count_pitches",
+      "label": "Pitch rows",
+      "group": "Workload",
+      "format": "int",
+      "source": "dashboard_counts"
+    },
+    {
+      "key": "avg",
+      "label": "AVG",
+      "group": "traditional",
+      "format": "ratio",
+      "source": "hitter_analysis"
+    },
+    {
+      "key": "obp",
+      "label": "OBP",
+      "group": "traditional",
+      "format": "ratio",
+      "source": "hitter_analysis"
+    },
+    {
+      "key": "slg",
+      "label": "SLG",
+      "group": "traditional",
+      "format": "ratio",
+      "source": "hitter_analysis"
+    },
+    {
+      "key": "ops",
+      "label": "OPS",
+      "group": "traditional",
+      "format": "ratio",
+      "source": "hitter_analysis"
+    },
+    {
+      "key": "iso",
+      "label": "ISO",
+      "group": "traditional",
+      "format": "ratio",
+      "source": "hitter_analysis"
+    },
+    {
+      "key": "babip",
+      "label": "BABIP",
+      "group": "traditional",
+      "format": "ratio",
+      "source": "hitter_analysis"
+    },
+    {
+      "key": "woba_fg_weights",
+      "label": "wOBA (calculated)",
+      "group": "traditional",
+      "format": "ratio",
+      "source": "hitter_analysis"
+    },
+    {
+      "key": "k_pct",
+      "label": "K%",
+      "group": "traditional",
+      "format": "fraction_pct",
+      "source": "hitter_analysis"
+    },
+    {
+      "key": "bb_pct",
+      "label": "BB%",
+      "group": "traditional",
+      "format": "fraction_pct",
+      "source": "hitter_analysis"
+    },
+    {
+      "key": "swing_pct",
+      "label": "Swing%",
+      "group": "discipline",
+      "format": "fraction_pct",
+      "source": "hitter_analysis"
+    },
+    {
+      "key": "whiff_pct",
+      "label": "Whiff%",
+      "group": "discipline",
+      "format": "fraction_pct",
+      "source": "hitter_analysis"
+    },
+    {
+      "key": "swstr_pct",
+      "label": "SwStr%",
+      "group": "discipline",
+      "format": "fraction_pct",
+      "source": "hitter_analysis"
+    },
+    {
+      "key": "contact_pct",
+      "label": "Contact%",
+      "group": "discipline",
+      "format": "fraction_pct",
+      "source": "hitter_analysis"
+    },
+    {
+      "key": "zone_pct",
+      "label": "Zone%",
+      "group": "discipline",
+      "format": "fraction_pct",
+      "source": "hitter_analysis"
+    },
+    {
+      "key": "chase_pct",
+      "label": "Chase%",
+      "group": "discipline",
+      "format": "fraction_pct",
+      "source": "hitter_analysis"
+    },
+    {
+      "key": "z_swing_pct",
+      "label": "Z-Swing%",
+      "group": "discipline",
+      "format": "fraction_pct",
+      "source": "hitter_analysis"
+    },
+    {
+      "key": "o_contact_pct",
+      "label": "O-Contact%",
+      "group": "discipline",
+      "format": "fraction_pct",
+      "source": "hitter_analysis"
+    },
+    {
+      "key": "z_contact_pct",
+      "label": "Z-Contact%",
+      "group": "discipline",
+      "format": "fraction_pct",
+      "source": "hitter_analysis"
+    },
+    {
+      "key": "avg_ev",
+      "label": "Avg EV",
+      "group": "contact_quality",
+      "format": "decimal",
+      "source": "hitter_analysis"
+    },
+    {
+      "key": "ev90",
+      "label": "90th EV",
+      "group": "contact_quality",
+      "format": "decimal",
+      "source": "hitter_analysis"
+    },
+    {
+      "key": "avg_la",
+      "label": "Avg LA",
+      "group": "contact_quality",
+      "format": "decimal",
+      "source": "hitter_analysis"
+    },
+    {
+      "key": "hard_hit_pct",
+      "label": "Hard Hit%",
+      "group": "contact_quality",
+      "format": "fraction_pct",
+      "source": "hitter_analysis"
+    },
+    {
+      "key": "barrel_pct",
+      "label": "Barrel%",
+      "group": "contact_quality",
+      "format": "fraction_pct",
+      "source": "hitter_analysis"
+    },
+    {
+      "key": "sweet_spot_pct",
+      "label": "Sweet Spot%",
+      "group": "contact_quality",
+      "format": "fraction_pct",
+      "source": "hitter_analysis"
+    },
+    {
+      "key": "xba",
+      "label": "xBA",
+      "group": "expected",
+      "format": "ratio",
+      "source": "hitter_analysis"
+    },
+    {
+      "key": "xslg",
+      "label": "xSLG",
+      "group": "expected",
+      "format": "ratio",
+      "source": "hitter_analysis"
+    },
+    {
+      "key": "xwoba",
+      "label": "xwOBA",
+      "group": "expected",
+      "format": "ratio",
+      "source": "hitter_analysis"
+    },
+    {
+      "key": "ground_ball_pct",
+      "label": "GB%",
+      "group": "batted_ball",
+      "format": "fraction_pct",
+      "source": "hitter_analysis"
+    },
+    {
+      "key": "line_drive_pct",
+      "label": "LD%",
+      "group": "batted_ball",
+      "format": "fraction_pct",
+      "source": "hitter_analysis"
+    },
+    {
+      "key": "fly_ball_pct",
+      "label": "FB%",
+      "group": "batted_ball",
+      "format": "fraction_pct",
+      "source": "hitter_analysis"
+    },
+    {
+      "key": "popup_pct",
+      "label": "PU%",
+      "group": "batted_ball",
+      "format": "fraction_pct",
+      "source": "hitter_analysis"
+    },
+    {
+      "key": "avg_bat_speed",
+      "label": "Bat speed (local)",
+      "group": "bat_tracking",
+      "format": "decimal",
+      "source": "hitter_analysis"
+    },
+    {
+      "key": "fast_swing_pct",
+      "label": "Fast Swing% (local)",
+      "group": "bat_tracking",
+      "format": "fraction_pct",
+      "source": "hitter_analysis"
+    },
+    {
+      "key": "avg_swing_length",
+      "label": "Swing length (local)",
+      "group": "bat_tracking",
+      "format": "decimal",
+      "source": "hitter_analysis"
+    },
+    {
+      "key": "fg_pa",
+      "label": "PA (FG)",
+      "group": "Published FanGraphs",
+      "format": "int",
+      "source": "fangraphs"
+    },
+    {
+      "key": "fg_avg",
+      "label": "AVG (FG)",
+      "group": "Published FanGraphs",
+      "format": "ratio",
+      "source": "fangraphs"
+    },
+    {
+      "key": "fg_obp",
+      "label": "OBP (FG)",
+      "group": "Published FanGraphs",
+      "format": "ratio",
+      "source": "fangraphs"
+    },
+    {
+      "key": "fg_slg",
+      "label": "SLG (FG)",
+      "group": "Published FanGraphs",
+      "format": "ratio",
+      "source": "fangraphs"
+    },
+    {
+      "key": "fg_ops",
+      "label": "OPS (FG)",
+      "group": "Published FanGraphs",
+      "format": "ratio",
+      "source": "fangraphs"
+    },
+    {
+      "key": "fg_iso",
+      "label": "ISO (FG)",
+      "group": "Published FanGraphs",
+      "format": "ratio",
+      "source": "fangraphs"
+    },
+    {
+      "key": "fg_babip",
+      "label": "BABIP (FG)",
+      "group": "Published FanGraphs",
+      "format": "ratio",
+      "source": "fangraphs"
+    },
+    {
+      "key": "fg_bb_pct",
+      "label": "BB% (FG)",
+      "group": "Published FanGraphs",
+      "format": "fraction_pct",
+      "source": "fangraphs"
+    },
+    {
+      "key": "fg_k_pct",
+      "label": "K% (FG)",
+      "group": "Published FanGraphs",
+      "format": "fraction_pct",
+      "source": "fangraphs"
+    },
+    {
+      "key": "fg_woba",
+      "label": "wOBA (FG)",
+      "group": "Published FanGraphs",
+      "format": "ratio",
+      "source": "fangraphs"
+    },
+    {
+      "key": "fg_wrc_plus",
+      "label": "wRC+",
+      "group": "Published FanGraphs",
+      "format": "decimal",
+      "source": "fangraphs"
+    },
+    {
+      "key": "fg_war",
+      "label": "WAR",
+      "group": "Published FanGraphs",
+      "format": "decimal",
+      "source": "fangraphs"
+    },
+    {
+      "key": "fg_off",
+      "label": "Off",
+      "group": "Published FanGraphs",
+      "format": "decimal",
+      "source": "fangraphs"
+    },
+    {
+      "key": "fg_bsr",
+      "label": "BsR",
+      "group": "Published FanGraphs",
+      "format": "decimal",
+      "source": "fangraphs"
+    },
+    {
+      "key": "fg_def",
+      "label": "Def",
+      "group": "Published FanGraphs",
+      "format": "decimal",
+      "source": "fangraphs"
+    },
+    {
+      "key": "fg_wraa",
+      "label": "wRAA",
+      "group": "Published FanGraphs",
+      "format": "decimal",
+      "source": "fangraphs"
+    },
+    {
+      "key": "fg_wsb",
+      "label": "wSB",
+      "group": "Published FanGraphs",
+      "format": "decimal",
+      "source": "fangraphs"
+    },
+    {
+      "key": "savant_avg_bat_speed",
+      "label": "Bat speed (Savant)",
+      "group": "Published bat tracking",
+      "format": "decimal",
+      "source": "savant"
+    },
+    {
+      "key": "savant_fast_swing_pct",
+      "label": "Fast Swing% (Savant)",
+      "group": "Published bat tracking",
+      "format": "fraction_pct",
+      "source": "savant"
+    },
+    {
+      "key": "savant_avg_swing_length",
+      "label": "Swing length (Savant)",
+      "group": "Published bat tracking",
+      "format": "decimal",
+      "source": "savant"
+    },
+    {
+      "key": "decision_plus",
+      "label": "Decision+",
+      "group": "Custom models",
+      "format": "decimal",
+      "source": "retrospective_model"
+    },
+    {
+      "key": "respected_plus",
+      "label": "Respected+",
+      "group": "Custom models",
+      "format": "decimal",
+      "source": "retrospective_model"
+    }
+  ],
+  "pitcher": [
+    {
+      "key": "count_pitches",
+      "label": "Pitch rows",
+      "group": "Workload",
+      "format": "int",
+      "source": "dashboard_counts"
+    },
+    {
+      "key": "count_games",
+      "label": "Games",
+      "group": "Workload",
+      "format": "int",
+      "source": "dashboard_counts"
+    },
+    {
+      "key": "count_plate_appearances",
+      "label": "Batters faced (PA)",
+      "group": "Workload",
+      "format": "int",
+      "source": "dashboard_counts"
+    },
+    {
+      "key": "count_swings",
+      "label": "Swings",
+      "group": "Workload",
+      "format": "int",
+      "source": "dashboard_counts"
+    },
+    {
+      "key": "count_batted_balls",
+      "label": "BBE",
+      "group": "Workload",
+      "format": "int",
+      "source": "dashboard_counts"
+    },
+    {
+      "key": "woba_against",
+      "label": "wOBA allowed",
+      "group": "Results",
+      "format": "ratio",
+      "source": "pitcher_profile"
+    },
+    {
+      "key": "xba",
+      "label": "xBA allowed",
+      "group": "Results",
+      "format": "ratio",
+      "source": "pitcher_profile"
+    },
+    {
+      "key": "xslg",
+      "label": "xSLG allowed",
+      "group": "Results",
+      "format": "ratio",
+      "source": "pitcher_profile"
+    },
+    {
+      "key": "xwoba_against",
+      "label": "xwOBA allowed",
+      "group": "Results",
+      "format": "ratio",
+      "source": "pitcher_profile"
+    },
+    {
+      "key": "run_value_per_100",
+      "label": "RV/100",
+      "group": "Results",
+      "format": "decimal",
+      "source": "pitcher_profile"
+    },
+    {
+      "key": "expected_run_value_per_100",
+      "label": "xRV/100",
+      "group": "Results",
+      "format": "decimal",
+      "source": "pitcher_profile"
+    },
+    {
+      "key": "avg_velocity",
+      "label": "Avg velocity",
+      "group": "Pitch characteristics",
+      "format": "decimal",
+      "source": "pitcher_profile"
+    },
+    {
+      "key": "avg_effective_velocity",
+      "label": "Effective velocity",
+      "group": "Pitch characteristics",
+      "format": "decimal",
+      "source": "pitcher_profile"
+    },
+    {
+      "key": "max_velocity",
+      "label": "Max velocity",
+      "group": "Pitch characteristics",
+      "format": "decimal",
+      "source": "pitcher_profile"
+    },
+    {
+      "key": "avg_spin",
+      "label": "Avg spin",
+      "group": "Pitch characteristics",
+      "format": "decimal",
+      "source": "pitcher_profile"
+    },
+    {
+      "key": "avg_arm_angle",
+      "label": "Arm angle",
+      "group": "Pitch characteristics",
+      "format": "decimal",
+      "source": "pitcher_profile"
+    },
+    {
+      "key": "vaa",
+      "label": "VAA",
+      "group": "Pitch characteristics",
+      "format": "decimal",
+      "source": "pitcher_profile"
+    },
+    {
+      "key": "vaa_adj",
+      "label": "VAAAdj",
+      "group": "Pitch characteristics",
+      "format": "decimal",
+      "source": "pitcher_profile"
+    },
+    {
+      "key": "haa",
+      "label": "HAA",
+      "group": "Pitch characteristics",
+      "format": "decimal",
+      "source": "pitcher_profile"
+    },
+    {
+      "key": "haaaa",
+      "label": "HAAAA",
+      "group": "Pitch characteristics",
+      "format": "decimal",
+      "source": "pitcher_profile"
+    },
+    {
+      "key": "horizontal_break",
+      "label": "Horizontal break",
+      "group": "Pitch characteristics",
+      "format": "decimal",
+      "source": "pitcher_profile"
+    },
+    {
+      "key": "vertical_break",
+      "label": "Vertical break",
+      "group": "Pitch characteristics",
+      "format": "decimal",
+      "source": "pitcher_profile"
+    },
+    {
+      "key": "release_extension",
+      "label": "Extension",
+      "group": "Pitch characteristics",
+      "format": "decimal",
+      "source": "pitcher_profile"
+    },
+    {
+      "key": "release_point_sd_inches",
+      "label": "Release point SD (in)",
+      "group": "Pitch characteristics",
+      "format": "decimal",
+      "source": "pitcher_profile"
+    },
+    {
+      "key": "strike_pct",
+      "label": "Strike%",
+      "group": "Rates",
+      "format": "percent",
+      "source": "pitcher_profile"
+    },
+    {
+      "key": "swing_pct",
+      "label": "Swing%",
+      "group": "Rates",
+      "format": "percent",
+      "source": "pitcher_profile"
+    },
+    {
+      "key": "whiff_pct",
+      "label": "Whiff%",
+      "group": "Rates",
+      "format": "percent",
+      "source": "pitcher_profile"
+    },
+    {
+      "key": "zone_whiff_pct",
+      "label": "Z-Whiff%",
+      "group": "Rates",
+      "format": "percent",
+      "source": "pitcher_profile"
+    },
+    {
+      "key": "out_of_zone_whiff_pct",
+      "label": "O-Whiff%",
+      "group": "Rates",
+      "format": "percent",
+      "source": "pitcher_profile"
+    },
+    {
+      "key": "swstr_pct",
+      "label": "SwStr%",
+      "group": "Rates",
+      "format": "percent",
+      "source": "pitcher_profile"
+    },
+    {
+      "key": "putaway_pct",
+      "label": "Putaway%",
+      "group": "Rates",
+      "format": "percent",
+      "source": "pitcher_profile"
+    },
+    {
+      "key": "csw_pct",
+      "label": "CSW%",
+      "group": "Rates",
+      "format": "percent",
+      "source": "pitcher_profile"
+    },
+    {
+      "key": "zone_pct",
+      "label": "Zone%",
+      "group": "Rates",
+      "format": "percent",
+      "source": "pitcher_profile"
+    },
+    {
+      "key": "chase_pct",
+      "label": "Chase%",
+      "group": "Rates",
+      "format": "percent",
+      "source": "pitcher_profile"
+    },
+    {
+      "key": "hard_hit_pct",
+      "label": "Hard Hit%",
+      "group": "Rates",
+      "format": "percent",
+      "source": "pitcher_profile"
+    },
+    {
+      "key": "gb_pct",
+      "label": "GB%",
+      "group": "Rates",
+      "format": "percent",
+      "source": "pitcher_profile"
+    },
+    {
+      "key": "fb_pct",
+      "label": "FB%",
+      "group": "Rates",
+      "format": "percent",
+      "source": "pitcher_profile"
+    },
+    {
+      "key": "ld_pct",
+      "label": "LD%",
+      "group": "Rates",
+      "format": "percent",
+      "source": "pitcher_profile"
+    },
+    {
+      "key": "pu_pct",
+      "label": "PU%",
+      "group": "Rates",
+      "format": "percent",
+      "source": "pitcher_profile"
+    },
+    {
+      "key": "barrel_pct",
+      "label": "Barrel%",
+      "group": "Rates",
+      "format": "percent",
+      "source": "pitcher_profile"
+    },
+    {
+      "key": "strikeout_pct",
+      "label": "K%",
+      "group": "Rates",
+      "format": "percent",
+      "source": "pitcher_profile"
+    },
+    {
+      "key": "walk_pct",
+      "label": "BB%",
+      "group": "Rates",
+      "format": "percent",
+      "source": "pitcher_profile"
+    },
+    {
+      "key": "k_minus_bb_pct",
+      "label": "K-BB%",
+      "group": "Rates",
+      "format": "percent",
+      "source": "pitcher_profile"
+    },
+    {
+      "key": "avg_exit_velocity",
+      "label": "Avg EV allowed",
+      "group": "Pitch characteristics",
+      "format": "decimal",
+      "source": "pitcher_profile"
+    },
+    {
+      "key": "fip",
+      "label": "FIP",
+      "group": "Published references",
+      "format": "decimal",
+      "source": "fangraphs"
+    },
+    {
+      "key": "xfip",
+      "label": "xFIP",
+      "group": "Published references",
+      "format": "decimal",
+      "source": "fangraphs"
+    },
+    {
+      "key": "siera",
+      "label": "SIERA",
+      "group": "Published references",
+      "format": "decimal",
+      "source": "fangraphs"
+    },
+    {
+      "key": "xera",
+      "label": "xERA",
+      "group": "Published references",
+      "format": "decimal",
+      "source": "savant"
+    },
+    {
+      "key": "stuff_plus",
+      "label": "Stuff+",
+      "group": "Published references",
+      "format": "decimal",
+      "source": "fangraphs"
+    },
+    {
+      "key": "location_plus",
+      "label": "Location+",
+      "group": "Published references",
+      "format": "decimal",
+      "source": "fangraphs"
+    },
+    {
+      "key": "pitching_plus",
+      "label": "Pitching+",
+      "group": "Published references",
+      "format": "decimal",
+      "source": "fangraphs"
+    }
+  ]
+}

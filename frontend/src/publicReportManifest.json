@@ -1,0 +1,605 @@
+{
+  "edition": "public",
+  "records": [
+    {
+      "role": "pitcher",
+      "mlbam_id": 645261,
+      "name": "Sandy Alcantara",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 693645,
+      "name": "Cam Schlittler",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 593958,
+      "name": "Eduardo Rodriguez",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 650911,
+      "name": "Cristopher Sánchez",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 666200,
+      "name": "Jesús Luzardo",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 656302,
+      "name": "Dylan Cease",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 592332,
+      "name": "Kevin Gausman",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 668909,
+      "name": "Gavin Williams",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 650633,
+      "name": "Michael King",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 671737,
+      "name": "Taj Bradley",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 669022,
+      "name": "MacKenzie Gore",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 672282,
+      "name": "Reid Detmers",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 667755,
+      "name": "José Soriano",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 676440,
+      "name": "Tanner Bibee",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 642547,
+      "name": "Freddy Peralta",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 605400,
+      "name": "Aaron Nola",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 669358,
+      "name": "Shane Baz",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 690997,
+      "name": "Nolan McLean",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 669302,
+      "name": "Logan Gilbert",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 608379,
+      "name": "Michael Wacha",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 694738,
+      "name": "Landen Roupp",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 607625,
+      "name": "Seth Lugo",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 694973,
+      "name": "Paul Skenes",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 676917,
+      "name": "Cade Cavalli",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 800048,
+      "name": "Parker Messick",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 702070,
+      "name": "Noah Cameron",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 680732,
+      "name": "Sean Burke",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 592662,
+      "name": "Robbie Ray",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 656492,
+      "name": "Foster Griffin",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 671096,
+      "name": "Andrew Abbott",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 663903,
+      "name": "Brady Singer",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 680694,
+      "name": "Kyle Bradish",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 684007,
+      "name": "Shota Imanaga",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 700241,
+      "name": "Michael McGreevy",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 664285,
+      "name": "Framber Valdez",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 676282,
+      "name": "Joey Cantillo",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 641743,
+      "name": "Anthony Kay",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 669923,
+      "name": "George Kirby",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 808967,
+      "name": "Yoshinobu Yamamoto",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 669432,
+      "name": "Trevor Rogers",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 696149,
+      "name": "Bubba Chandler",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 701542,
+      "name": "Will Warren",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 695505,
+      "name": "Chase Burns",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 657277,
+      "name": "Logan Webb",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 519242,
+      "name": "Chris Sale",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 693433,
+      "name": "Bryan Woo",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 594798,
+      "name": "Jacob deGrom",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 656876,
+      "name": "Drew Rasmussen",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 691587,
+      "name": "Eury Pérez",
+      "season": 2026
+    },
+    {
+      "role": "pitcher",
+      "mlbam_id": 663567,
+      "name": "Peter Lambert",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 691718,
+      "name": "Pete Crow-Armstrong",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 671056,
+      "name": "Iván Herrera",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 683737,
+      "name": "Michael Busch",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 805808,
+      "name": "Kevin McGonigle",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 665487,
+      "name": "Fernando Tatis Jr.",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 678246,
+      "name": "Miguel Vargas",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 687263,
+      "name": "Zach Neto",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 608324,
+      "name": "Alex Bregman",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 683002,
+      "name": "Gunnar Henderson",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 691406,
+      "name": "Junior Caminero",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 656941,
+      "name": "Kyle Schwarber",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 607208,
+      "name": "Trea Turner",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 624413,
+      "name": "Pete Alonso",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 701398,
+      "name": "Sal Stewart",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 668804,
+      "name": "Bryan Reynolds",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 621566,
+      "name": "Matt Olson",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 666182,
+      "name": "Bo Bichette",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 547180,
+      "name": "Bryce Harper",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 670541,
+      "name": "Yordan Alvarez",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 663538,
+      "name": "Nico Hoerner",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 672640,
+      "name": "Otto Lopez",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 650490,
+      "name": "Yandy Díaz",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 645277,
+      "name": "Ozzie Albies",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 677800,
+      "name": "Wilyer Abreu",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 668930,
+      "name": "Brice Turang",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 672695,
+      "name": "Geraldo Perdomo",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 592518,
+      "name": "Manny Machado",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 682998,
+      "name": "Corbin Carroll",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 668227,
+      "name": "Randy Arozarena",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 676475,
+      "name": "Alec Burleson",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 666018,
+      "name": "Jonathan Aranda",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 691023,
+      "name": "Jordan Walker",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 700250,
+      "name": "Ben Rice",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 701538,
+      "name": "Jackson Merrill",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 666176,
+      "name": "Jo Adell",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 670623,
+      "name": "Isaac Paredes",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 518692,
+      "name": "Freddie Freeman",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 664040,
+      "name": "Brandon Lowe",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 607043,
+      "name": "Brandon Nimmo",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 650333,
+      "name": "Luis Arraez",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 695734,
+      "name": "Daylen Lile",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 677594,
+      "name": "Julio Rodríguez",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 682928,
+      "name": "CJ Abrams",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 701807,
+      "name": "Carson Benge",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 647304,
+      "name": "Josh Naylor",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 805367,
+      "name": "Chase Meidroth",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 661388,
+      "name": "William Contreras",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 695657,
+      "name": "Colson Montgomery",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 702284,
+      "name": "Cole Young",
+      "season": 2026
+    },
+    {
+      "role": "hitter",
+      "mlbam_id": 680757,
+      "name": "Steven Kwan",
+      "season": 2026
+    }
+  ]
+}

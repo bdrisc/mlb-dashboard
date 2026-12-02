@@ -1,0 +1,32 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+node_modules/
+dist/
+*.db
+*.sqlite*
+.DS_Store
+
+backend/local_data/
+
+# Local review candidates: never commit or deploy.
+frontend/.public-review/
+frontend/.public-review-tmp-*/
+frontend/dist-public-review/
+
+frontend/dist-public-reports/
+
+frontend/.public-release-generated/
+frontend/dist-public-full/
+
+# Source-only portfolio repository: never commit release payloads.
+frontend/public-release/
+backend/app/public_season_summaries.json
+*.zip
+*.gz
+*.tsbuildinfo

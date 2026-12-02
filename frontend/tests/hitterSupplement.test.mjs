@@ -1,0 +1,9 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {validateSupplement} from '../scripts/hitter-supplement.mjs'
+const metrics={avg:.25,slg:.5,xwoba:.34,swing_pct:.5,chase_pct:.3,whiff_pct:.2,hard_hit_pct:.4,barrel_pct:null,avg_ev:90}
+const row={mlbam_id:123,season:2026,metrics:{count_pitches:{value:20}}}
+const pkg={files:{'analytics.json':JSON.stringify({records:[{mlbam_id:456}]}),'boards/hitter-2025.json':JSON.stringify({records:[]}),'boards/hitter-2026.json':JSON.stringify({records:[row,{...row,mlbam_id:456}]})}}
+const sample=()=>({schema_version:1,base_sha256:'base',authorization:'owner-directed-public-release',third_party_clearance:'unverified',records:{'123-2026':{mlbam_id:123,season:2026,pitch_rows:20,families:[{label:'Fastballs',pitches:20,avg_velocity:95,share_pct:100,pa:4,...metrics}],platoon:[{label:'RHP',pa:4,...metrics}],counts:Array.from({length:12},(_,i)=>({count:Math.floor(i/3)+'-'+i%3,tracked:i===0?20:0,swings:i===0?10:0,whiffs:i===0?2:0,swing_pct:i===0?.5:null,whiff_pct:i===0?.2:null}))}}})
+test('supplement projects complete uncovered hitter season keys and preserves nulls',()=>{const out=validateSupplement(sample(),pkg,'base');assert.deepEqual(Object.keys(out),['fallback-hitters/123-2026.json']);assert.equal(JSON.parse(out['fallback-hitters/123-2026.json']).families[0].barrel_pct,null)})
+test('supplement rejects stale base, missing records, raw fields and bad denominators',()=>{assert.throws(()=>validateSupplement(sample(),pkg,'other'));let s=sample();delete s.records['123-2026'];assert.throws(()=>validateSupplement(s,pkg,'base'));s=sample();s.records['123-2026'].families[0].raw_pitch={};assert.throws(()=>validateSupplement(s,pkg,'base'));s=sample();s.records['123-2026'].counts[0].whiff_pct=.3;assert.throws(()=>validateSupplement(s,pkg,'base'))})
