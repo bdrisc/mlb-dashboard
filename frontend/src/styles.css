@@ -626,3 +626,11 @@
 .summary-swing-plus dd{display:grid;gap:2px;justify-content:center}.summary-swing-value{display:flex;align-items:baseline;justify-content:center;gap:5px}.summary-swing-value small{font-size:10px;font-weight:500;color:#526671}.summary-swing-value strong{font-size:inherit;font-weight:inherit}
 
 .summary-forecast{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.summary-forecast .summary-report-stat{min-width:150px;display:grid;gap:6px;text-align:center}.summary-forecast .summary-report-stat strong{font-size:25px;color:#247e89}.summary-forecast .summary-report-stat span,.summary-forecast small{font-size:12px;color:#637785}.summary-forecast small{display:block;margin-top:5px}
+
+/* Season-level tunneling matches the full pitcher dashboard. */
+.fallback-tunneling-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:7px}
+.fallback-tunneling-card{display:flex;flex-direction:column;gap:2px;min-width:0;border:1px solid #dce1e6;background:#f7f8fa;border-radius:6px;padding:6px 8px}
+.fallback-tunneling-card>span,.fallback-tunneling-card>small{font-size:.78rem;line-height:1.25;color:#66727e;overflow-wrap:anywhere}
+.fallback-tunneling-card>strong{font-size:1.3rem;line-height:1.15;font-variant-numeric:tabular-nums;color:#0b2438}
+.fallback-tunneling-card progress{width:100%;height:6px;accent-color:#0b6877}
+.fallback-tunneling-card:focus-visible{outline:2px solid #087f8c;outline-offset:1px}
