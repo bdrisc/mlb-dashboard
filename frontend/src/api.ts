@@ -1,7 +1,8 @@
 import type { SeasonSummaryResponse, DashboardCoverage, PlayerDetail, Summary, Team, TeamDetail } from './types'
 
 export const publicReportsOnly = import.meta.env.MODE === 'public-reports'
-export const publicFull = import.meta.env.MODE === 'public-full'
+export const tunnelingReview = import.meta.env.MODE === 'public-tunneling-review'
+export const publicFull = import.meta.env.MODE === 'public-full' || tunnelingReview
 export const staticReview = import.meta.env.MODE === 'public-review'
 const base = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/$/, '')
 
