@@ -30,3 +30,6 @@ backend/app/public_season_summaries.json
 *.zip
 *.gz
 *.tsbuildinfo
+
+# Local-only validated tunneling review; no release payloads.
+frontend/.tunneling-review/
