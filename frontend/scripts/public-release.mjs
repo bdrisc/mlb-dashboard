@@ -7,6 +7,7 @@ import {loadSupplement} from './hitter-supplement.mjs'
 import {loadPitcherSupplement} from './pitcher-supplement.mjs'
 import {loadSwingSupplement} from './swing-supplement.mjs'
 import {loadProjection} from './projection-supplement.mjs'
+import {loadTunnelingReview} from './tunneling-review.mjs'
 import {pathToFileURL} from 'node:url'
 
 const archive='public-release/snapshot.json.gz'
@@ -72,12 +73,12 @@ export function validatePackage(pkg){
 }
 function load(){return validatePackage(JSON.parse(gunzipSync(readFileSync(archive),{maxOutputLength:150_000_000}).toString('utf8')))}
 function list(root){return readdirSync(root,{recursive:true}).map(String).filter(p=>statSync(resolve(root,p)).isFile()).map(p=>p.replaceAll('\\','/')).sort()}
-function prepare(pkg,supplement){
-  rmSync(generated,{recursive:true,force:true})
+function prepare(pkg,supplement,destination=generated){
+  rmSync(destination,{recursive:true,force:true})
   for(const [p,s] of Object.entries({...pkg.files,...supplement})){
-    const target=resolve(generated,'release-data',p);mkdirSync(dirname(target),{recursive:true});writeFileSync(target,s,'utf8')
+    const target=resolve(destination,'release-data',p);mkdirSync(dirname(target),{recursive:true});writeFileSync(target,s,'utf8')
   }
-  writeFileSync(resolve(generated,'release-data','release-info.json'),JSON.stringify(pkg.info),'utf8')
+  writeFileSync(resolve(destination,'release-data','release-info.json'),JSON.stringify(pkg.info),'utf8')
 }
 function verify(pkg,supplement){
   const root=resolve(output,'release-data')
@@ -95,7 +96,14 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
   const swing=loadSwingSupplement(pkg,archive)
   const projection=loadProjection(pkg,archive)
   const supplement={...hitters,...pitchers,...swing,...projection}
-  if(process.argv[2]==='prepare')prepare(pkg,supplement)
+  if(process.argv[2]==='prepare-tunneling-review'){
+    assert(Object.keys(pitchers).length>0,'Existing pitcher supplement required')
+    const review=loadTunnelingReview(pkg,pitchers,process.argv[3])
+    prepare(pkg,{...supplement,...review.files},'.tunneling-review')
+    writeFileSync('.tunneling-review/audit.json',JSON.stringify(review.report,null,2),'utf8')
+    console.log(JSON.stringify(review.report,null,2))
+  }
+  else if(process.argv[2]==='prepare')prepare(pkg,supplement)
   else if(process.argv[2]==='verify')verify(pkg,supplement)
   else throw Error('Expected prepare or verify')
   console.log(JSON.stringify({status:'PASS',stage:process.argv[2],...pkg.info,hitter_supplement_records:Object.keys(hitters).length,pitcher_supplement_records:Object.keys(pitchers).length,swing_supplement_records:Object.keys(swing).length,projection_records:Object.keys(projection).length}))
