@@ -37,27 +37,9 @@ The Hub reuses existing statistical engines rather than duplicating their formul
 | Deployment | Docker, Render static site and hosted report services |
 | Quality | pytest, Node test runner, TypeScript build, GitHub Actions |
 
-## Run the source-only demo
+## Source and release scope
 
-Node.js 22+ and npm are recommended. This build includes the report directory and links to existing hosted detailed reports, not the full statistical dataset.
-
-```bash
-cd frontend
-npm install
-npm run build -- --mode public-reports
-npm run preview -- --mode public-reports --host 127.0.0.1 --port 5178 --strictPort
-```
-
-Open `http://127.0.0.1:5178`. Reports use standalone links from local preview rather than production-only framing.
-
-For the local API and organization directory, Docker Desktop or Docker Engine with Compose is required:
-
-```bash
-docker compose up --build -d
-docker compose run --rm api python -m app.cli seed
-```
-
-Open `http://localhost:5174`. The database starts with the bundled team directory; roster and season-summary views remain empty or unavailable until appropriate local data is supplied. The detailed private reports require the separate local hitter/pitcher engines and coverage manifest. The hosted full release cannot be reproduced from this source-only copy without its separate approved data package.
+The source-only demo includes the report directory and links to existing hosted detailed reports, not the full statistical dataset. The local organization directory uses bundled team identities; roster and season-summary views require separate data. Detailed private reports require the separate local hitter/pitcher engines and coverage manifest. The hosted full release cannot be reproduced from this source-only copy without its separate approved data package.
 
 ## Tests
 
