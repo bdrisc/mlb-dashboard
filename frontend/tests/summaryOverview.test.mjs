@@ -73,3 +73,17 @@ test('detailed history uses percentage points and rejects identity or source dri
  r.overview_evidence.comparisons.whiff_pct.source='other'
  assert.equal(metricHistory(r,'whiff_pct','fraction_pct'),null)
 })
+
+test('backup strength only if no primary and qualified',()=>{
+ const r={...row,metrics:{whiff_pct:{value:.2,status:'ok',source:'hitter_analysis'}},overview_evidence:{role:'hitter',mlbam_id:10,season:2026,values:{},comparisons:{},findings:[{key:'whiff_pct',value:.2,source:'hitter_analysis',percentile:78,sample:100,peer_count:240}]}}
+ assert.equal(summaryFindings(r).strengths.length,1)
+ r.overview_evidence.findings[0].percentile=74.9
+ assert.equal(summaryFindings(r).strengths.length,0)
+ r.overview_evidence.findings[0].percentile=80
+ r.overview_evidence.findings[0].sample=19
+ assert.equal(summaryFindings(r).strengths.length,0)
+ r.overview_evidence.findings[0].sample=100
+ r.metrics.bb_pct={value:.1,status:'ok',source:'hitter_analysis'}
+ r.overview_evidence.findings.push({key:'bb_pct',value:.1,source:'hitter_analysis',percentile:88,sample:100,peer_count:240})
+ assert.deepEqual(summaryFindings(r).strengths.map(f=>f.key),['bb_pct'])
+})

@@ -2,7 +2,7 @@ import {useRef} from 'react'
 import type {CSSProperties} from 'react'
 import type {SeasonSummary} from './types'
 import {summaryOverview,overviewValue} from './summaryOverview'
-import {summaryFindings} from './summaryFindings'
+import {summaryFindings,ordinalPercentile} from './summaryFindings'
 import type {useSwingSupplement} from './FallbackSwingTracking'
 import type {useProjectionSupplement} from './FallbackProjection'
 
@@ -29,7 +29,7 @@ export function SummaryOverview({row,swing,projection}:{row:SeasonSummary;swing:
    </dl>
    <div className="summary-finding-availability">
     {([['strengths','Notable Strengths'],['investigate','Areas to Investigate']] as const).map(([key,label])=><section key={key}><h3>{label}</h3>
-      {findings[key].length?findings[key].map(f=><button type="button" className="summary-finding-link" key={f.key} onClick={()=>reveal(f.key)}><strong>{f.label}</strong><small>{f.display} · {f.percentile.toFixed(1)} favorable percentile · {f.sample.toLocaleString('en-US')} opportunities</small></button>):<p>No qualified notable finding available for this summary.</p>}
+      {findings[key].length?findings[key].map(f=><button type="button" className="summary-finding-link" key={f.key} title={`Direction-adjusted percentile (higher is better): ${f.percentile.toFixed(1)}; ${f.sample.toLocaleString('en-US')} opportunities; ${f.peer_count} qualified peers${f.percentile>=75&&f.percentile<85?'; secondary strength threshold':''}. View supporting statistic.`} onClick={()=>reveal(f.key)}><strong>{f.label}</strong><small>{f.display} · {ordinalPercentile(f.percentile)} percentile</small></button>):<p>No qualified notable finding available for this summary.</p>}
     </section>)}
    </div>
   </div>
