@@ -639,3 +639,23 @@
 @media(max-width:720px){.summary-section-links{display:none}.summary-section-select{display:flex;gap:8px;align-items:center;font-size:.75rem}.summary-section-select select{flex:1;min-width:0}.summary-finding-availability{grid-template-columns:1fr}}
 
 .summary-finding-link{display:grid;gap:3px;width:100%;padding:7px 2px;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line,#dce1e6);color:inherit;cursor:pointer}.summary-finding-link strong{font-size:.8rem}.summary-finding-link small{font-size:.72rem;opacity:.8}.summary-finding-link:focus-visible{outline:2px solid currentColor}
+
+/* T1-05 visual acceptance: overview only, preserve legacy performance grids. */
+.summary-report-surface .summary-overview-panel > summary {text-align:left}
+.summary-report-surface .summary-overview-panel .summary-stat-grid {
+  grid-template-columns:repeat(var(--stat-columns,4),minmax(0,1fr));
+}
+.summary-overview-panel .summary-overview-prior {
+  display:block; font-variant-numeric:tabular-nums; font-size:.72rem;
+  line-height:1.45; overflow-wrap:normal;
+}
+@container (max-width:640px) {
+  .summary-report-surface .summary-overview-panel .summary-stat-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+@media (max-width:720px) {
+  .summary-report-surface .summary-overview-panel .summary-stat-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}

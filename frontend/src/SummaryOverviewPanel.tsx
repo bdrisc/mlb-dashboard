@@ -20,7 +20,7 @@ export function SummaryOverview({row,swing,projection}:{row:SeasonSummary;swing:
   target.scrollIntoView({block:'start'})
   target.focus({preventScroll:true})
  }
- return <details ref={panel} className="summary-report-section" open>
+ return <details ref={panel} className="summary-report-section summary-overview-panel" open>
   <summary>{row.role==='hitter'?'Hitter':'Pitcher'} Overview</summary>
   <div className="summary-report-body">
    <p className="summary-snapshot-note">{row.season} · Full season</p>
