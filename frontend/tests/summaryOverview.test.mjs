@@ -87,3 +87,16 @@ test('backup strength only if no primary and qualified',()=>{
  r.overview_evidence.findings.push({key:'bb_pct',value:.1,source:'hitter_analysis',percentile:88,sample:100,peer_count:240})
  assert.deepEqual(summaryFindings(r).strengths.map(f=>f.key),['bb_pct'])
 })
+
+test('backup concern requires no primary, exact source, and qualified sample',()=>{
+ const r={...row,metrics:{whiff_pct:{value:.2,status:'ok',source:'hitter_analysis'},bb_pct:{value:.1,status:'ok',source:'hitter_analysis'}},overview_evidence:{role:'hitter',mlbam_id:10,season:2026,values:{},comparisons:{},findings:[{key:'whiff_pct',value:.2,source:'hitter_analysis',percentile:20,sample:100,peer_count:240}]}}
+ assert.equal(summaryFindings(r).investigate[0].label,'Whiff%')
+ r.overview_evidence.findings[0].percentile=25.1
+ assert.equal(summaryFindings(r).investigate.length,0)
+ r.overview_evidence.findings[0].percentile=20
+ r.overview_evidence.findings.push({key:'bb_pct',value:.1,source:'hitter_analysis',percentile:15,sample:100,peer_count:240})
+ assert.deepEqual(summaryFindings(r).investigate.map(f=>f.key),['bb_pct'])
+ r.overview_evidence.findings[0].sample=19
+ r.overview_evidence.findings.pop()
+ assert.equal(summaryFindings(r).investigate.length,0)
+})

@@ -666,3 +666,12 @@
 .summary-overview-panel .summary-finding-availability{gap:8px 12px;margin-top:8px}
 .summary-overview-panel .summary-finding-link{gap:1px;padding:4px 2px}
 .summary-overview-panel .summary-finding-availability h3{margin-bottom:3px}
+
+/* T1 compact wide overview: container width, not window width. */
+.summary-report-surface .summary-overview-panel{container-type:inline-size}
+.summary-report-surface .summary-overview-panel .summary-report-stat{padding:6px 9px}
+.summary-report-surface .summary-overview-panel .summary-stat-grid{gap:6px}
+@container (min-width:1200px){
+ .summary-report-surface .summary-overview-panel[data-role="hitter"] .summary-stat-grid{grid-template-columns:repeat(8,minmax(0,1fr))}
+ .summary-report-surface .summary-overview-panel[data-role="pitcher"] .summary-stat-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+}

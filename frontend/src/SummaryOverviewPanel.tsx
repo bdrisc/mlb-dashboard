@@ -20,7 +20,7 @@ export function SummaryOverview({row,swing,projection}:{row:SeasonSummary;swing:
   target.scrollIntoView({block:'start'})
   target.focus({preventScroll:true})
  }
- return <details ref={panel} className="summary-report-section summary-overview-panel" open>
+ return <details ref={panel} className="summary-report-section summary-overview-panel" data-role={row.role} open>
   <summary>{row.role==='hitter'?'Hitter':'Pitcher'} Overview</summary>
   <div className="summary-report-body">
    <p className="summary-snapshot-note">{row.season} · Full season</p>
@@ -29,7 +29,7 @@ export function SummaryOverview({row,swing,projection}:{row:SeasonSummary;swing:
    </dl>
    <div className="summary-finding-availability">
     {([['strengths','Notable Strengths'],['investigate','Areas to Investigate']] as const).map(([key,label])=><section key={key}><h3>{label}</h3>
-      {findings[key].length?findings[key].map(f=><button type="button" className="summary-finding-link" key={f.key} title={`Direction-adjusted percentile (higher is better): ${f.percentile.toFixed(1)}; ${f.sample.toLocaleString('en-US')} opportunities; ${f.peer_count} qualified peers${f.percentile>=75&&f.percentile<85?'; secondary strength threshold':''}. View supporting statistic.`} onClick={()=>reveal(f.key)}><strong>{f.label}</strong><small>{f.display} · {ordinalPercentile(f.percentile)} percentile</small></button>):<p>No qualified notable finding available for this summary.</p>}
+      {findings[key].length?findings[key].map(f=><button type="button" className="summary-finding-link" key={f.key} title={`Direction-adjusted percentile (higher is better): ${f.percentile.toFixed(1)}; ${f.sample.toLocaleString('en-US')} opportunities; ${f.peer_count} qualified peers${f.percentile>=75&&f.percentile<85?'; secondary strength threshold':f.percentile>15&&f.percentile<=25?'; secondary investigation threshold':''}. View supporting statistic.`} onClick={()=>reveal(f.key)}><strong>{f.label}</strong><small>{f.display} · {ordinalPercentile(f.percentile)} percentile</small></button>):<p>No qualified notable finding available for this summary.</p>}
     </section>)}
    </div>
   </div>
