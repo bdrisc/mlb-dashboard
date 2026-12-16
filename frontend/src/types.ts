@@ -57,6 +57,7 @@ export type DashboardCoverage = { edition: 'public' | 'private'; status: 'ready'
 
 export type MetricDefinition = {key:string;label:string;group:string;format:'int'|'ratio'|'fraction_pct'|'percent'|'decimal';source:string}
 export type MetricCell = {value:number|null;status:string;source?:string;numerator?:number|null;denominator?:number|null;note?:string;support?:number;eligible?:number;coverage?:unknown;interval?:number[];raw_score?:number}
-export type SummaryOverviewEvidence = {role:'hitter'|'pitcher';season:number;mlbam_id:number;values:Record<string,{value:number;source:string}>;comparisons:Record<string,{current:number;previous:number;source:string;season:number}>}
+export type SummaryFinding = {key:string;value:number;source:string;percentile:number;sample:number;peer_count:number}
+export type SummaryOverviewEvidence = {findings?:SummaryFinding[];role:'hitter'|'pitcher';season:number;mlbam_id:number;values:Record<string,{value:number;source:string}>;comparisons:Record<string,{current:number;previous:number;source:string;season:number}>}
 export type SeasonSummary = {overview_evidence?:SummaryOverviewEvidence;role:'hitter'|'pitcher';season:number;mlbam_id:number;name:string;teams:string[];metrics:Record<string,MetricCell>;arsenal:Record<string,string|number|null>[]}
 export type SeasonSummaryResponse = {status:'ready'|'unavailable';edition:string;generated_at:string|null;records:SeasonSummary[];metrics:Record<'hitter'|'pitcher',MetricDefinition[]>;available_metrics:Record<string,string[]>}

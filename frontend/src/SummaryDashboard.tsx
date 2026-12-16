@@ -54,7 +54,7 @@ export function SummaryDashboard({row,defs,format,provenance}:{row:SeasonSummary
   return format(cell(d),d)
  }
  function tiles(metrics:MetricDefinition[],columns:number,advanced=false){
-  return <dl className="summary-stat-grid" style={{'--stat-columns':columns} as CSSProperties}>{metrics.map(d=><div key={d.key} className="summary-report-stat" title={provenance(cell(d),d)}><dt>{summaryLabel(d)}</dt><dd>{shown(d)}</dd></div>)}{advanced&&swingData&&<SwingTrackingCards data={swingData}/>}</dl>
+  return <dl className="summary-stat-grid" style={{'--stat-columns':columns} as CSSProperties}>{metrics.map(d=><div key={d.key} className="summary-report-stat" data-overview-metric={d.key} tabIndex={-1} title={provenance(cell(d),d)}><dt>{summaryLabel(d)}</dt><dd>{shown(d)}</dd></div>)}{advanced&&swingData&&<SwingTrackingCards data={swingData}/>}</dl>
  }
  return <div ref={surface} className={'summary-report-surface'+(row.role==='pitcher'?' summary-pitcher-original':'')}>
   <div className="summary-sample-line"><span>Full season · {row.teams.join(', ')||'Team unavailable'}</span><span>Season summary</span></div>

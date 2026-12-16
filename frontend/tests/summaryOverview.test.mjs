@@ -1,6 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {summaryOverview,overviewValue} from '../src/summaryOverview.ts'
+import {summaryFindings} from '../src/summaryFindings.ts'
 const row={role:'hitter',mlbam_id:10,season:2026,name:'Test',teams:[],arsenal:[],metrics:{
  fg_wrc_plus:{value:125,status:'published_full_season'},woba_fg_weights:{value:.351,status:'ok'},
  xwoba:{value:.371,status:'incomplete_source'},decision_plus:{value:112,status:'retrospective_export'},
@@ -51,4 +52,16 @@ test('overview evidence must match role, player, season, source and live value',
  c=summaryOverview(r,null,null)
  assert.equal(c[0].values[0].value,null)
  assert.equal(c[0].previous,undefined)
+})
+
+test('findings require a matching qualified metric and are not forced',()=>{
+ const r={...row,metrics:{whiff_pct:{value:.2,status:'ok',source:'hitter_analysis'}},
+ overview_evidence:{role:'hitter',mlbam_id:10,season:2026,values:{},comparisons:{},findings:[
+ {key:'whiff_pct',value:.2,source:'hitter_analysis',percentile:90,sample:100,peer_count:240}]}}
+ assert.equal(summaryFindings(r).strengths.length,1)
+ r.overview_evidence.findings[0].sample=19
+ assert.equal(summaryFindings(r).strengths.length,0)
+ r.overview_evidence.findings[0].sample=100
+ r.overview_evidence.findings[0].value=.21
+ assert.equal(summaryFindings(r).strengths.length,0)
 })

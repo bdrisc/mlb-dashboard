@@ -637,3 +637,5 @@
 .summary-finding-availability h3{font-size:.85rem;margin:0 0 4px}
 .summary-finding-availability p{font-size:.75rem;margin:0;opacity:.8}
 @media(max-width:720px){.summary-section-links{display:none}.summary-section-select{display:flex;gap:8px;align-items:center;font-size:.75rem}.summary-section-select select{flex:1;min-width:0}.summary-finding-availability{grid-template-columns:1fr}}
+
+.summary-finding-link{display:grid;gap:3px;width:100%;padding:7px 2px;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line,#dce1e6);color:inherit;cursor:pointer}.summary-finding-link strong{font-size:.8rem}.summary-finding-link small{font-size:.72rem;opacity:.8}.summary-finding-link:focus-visible{outline:2px solid currentColor}
