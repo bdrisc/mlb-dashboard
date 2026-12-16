@@ -626,3 +626,14 @@
 .summary-swing-plus dd{display:grid;gap:2px;justify-content:center}.summary-swing-value{display:flex;align-items:baseline;justify-content:center;gap:5px}.summary-swing-value small{font-size:10px;font-weight:500;color:#526671}.summary-swing-value strong{font-size:inherit;font-weight:inherit}
 
 .summary-forecast{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.summary-forecast .summary-report-stat{min-width:150px;display:grid;gap:6px;text-align:center}.summary-forecast .summary-report-stat strong{font-size:25px;color:#247e89}.summary-forecast .summary-report-stat span,.summary-forecast small{font-size:12px;color:#637785}.summary-forecast small{display:block;margin-top:5px}
+
+/* T1-04: native summary additions; preserve existing palette and layout. */
+.summary-section-nav{position:sticky;top:0;z-index:5;background:var(--surface,#fff);border:1px solid var(--line,#dce1e6);border-radius:8px;padding:5px 8px;margin:0 0 10px}
+.summary-section-links{display:flex;gap:4px;overflow-x:auto}
+.summary-section-links button{flex:none;white-space:nowrap;background:transparent;color:inherit;border:0;border-radius:5px;padding:7px 9px;font:inherit;font-size:.76rem;cursor:pointer}
+.summary-section-links button[aria-current="location"]{box-shadow:inset 0 -2px currentColor;font-weight:700}
+.summary-section-select{display:none}
+.summary-finding-availability{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.summary-finding-availability h3{font-size:.85rem;margin:0 0 4px}
+.summary-finding-availability p{font-size:.75rem;margin:0;opacity:.8}
+@media(max-width:720px){.summary-section-links{display:none}.summary-section-select{display:flex;gap:8px;align-items:center;font-size:.75rem}.summary-section-select select{flex:1;min-width:0}.summary-finding-availability{grid-template-columns:1fr}}

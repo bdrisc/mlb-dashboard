@@ -1,7 +1,9 @@
-import {useState} from 'react'
+import {useRef,useState} from 'react'
 import {FallbackHitterSections} from './FallbackHitterSections'
 import {SwingTrackingCards,useSwingSupplement} from './FallbackSwingTracking'
-import {FallbackProjection} from './FallbackProjection'
+import {FallbackProjection,useProjectionSupplement} from './FallbackProjection'
+import {SummaryOverview} from './SummaryOverview'
+import {SummarySectionNav} from './SummarySectionNav'
 import {FallbackPitcherSections,usePitcherSupplement} from './FallbackPitcherSections'
 import type {CSSProperties} from 'react'
 import type {MetricCell,MetricDefinition,SeasonSummary} from './types'
@@ -35,9 +37,11 @@ function Arsenal({row,movementOnly=false}:{row:SeasonSummary;movementOnly?:boole
  </>
 }
 export function SummaryDashboard({row,defs,format,provenance}:{row:SeasonSummary;defs:MetricDefinition[];format:(c:MetricCell|undefined,d:MetricDefinition)=>string;provenance:(c:MetricCell|undefined,d:MetricDefinition)=>string}){
+ const surface=useRef<HTMLDivElement>(null)
  const {groups,references}=primarySummary(row,defs)
  const pitcherData=usePitcherSupplement(row.mlbam_id,row.season,row.role==='pitcher')
  const swingData=useSwingSupplement(row.mlbam_id,row.season,row.role==='hitter')
+ const projectionData=useProjectionSupplement(row.mlbam_id,row.season,row.role==='hitter')
  if(pitcherData){const group=groups.find(g=>g.title==='Contact Quality Allowed');if(group)group.metrics.push({key:'xwoba_on_contact',label:'xwOBAcon',group:'Contact Quality Allowed',format:'ratio',source:'Pitcher dashboard'})}
  const cell=(d:MetricDefinition):MetricCell|undefined=>d.key==='xwoba_on_contact'&&pitcherData?{value:pitcherData.xwoba_on_contact,status:pitcherData.xwoba_on_contact==null?'not_available':'ok'}:row.metrics[d.key]
  function shown(d:MetricDefinition){
@@ -52,8 +56,10 @@ export function SummaryDashboard({row,defs,format,provenance}:{row:SeasonSummary
  function tiles(metrics:MetricDefinition[],columns:number,advanced=false){
   return <dl className="summary-stat-grid" style={{'--stat-columns':columns} as CSSProperties}>{metrics.map(d=><div key={d.key} className="summary-report-stat" title={provenance(cell(d),d)}><dt>{summaryLabel(d)}</dt><dd>{shown(d)}</dd></div>)}{advanced&&swingData&&<SwingTrackingCards data={swingData}/>}</dl>
  }
- return <div className={'summary-report-surface'+(row.role==='pitcher'?' summary-pitcher-original':'')}>
+ return <div ref={surface} className={'summary-report-surface'+(row.role==='pitcher'?' summary-pitcher-original':'')}>
   <div className="summary-sample-line"><span>Full season · {row.teams.join(', ')||'Team unavailable'}</span><span>Season summary</span></div>
+  <SummarySectionNav surface={surface}/>
+  <SummaryOverview row={row} swing={swingData} projection={projectionData}/>
   <details className="summary-report-section" open><summary>Performance Metrics</summary><div className={'summary-report-body summary-performance-grid summary-role-'+row.role}>
     {groups.map(g=>{
       const batted=g.title==='Batted Ball Profile'||g.title==='Batted-Ball Profile'
@@ -68,7 +74,7 @@ export function SummaryDashboard({row,defs,format,provenance}:{row:SeasonSummary
   {row.role==='pitcher'&&pitcherData&&<FallbackPitcherSections data={pitcherData}/>}
   {row.role==='pitcher'&&row.arsenal.length>0&&<Arsenal row={row} movementOnly={!!pitcherData}/>}
   {row.role==='hitter'&&<FallbackHitterSections key={row.mlbam_id+'-'+row.season} playerId={row.mlbam_id} season={row.season}/>}
-  {row.role==='hitter'&&<FallbackProjection key={row.mlbam_id+'-'+row.season} id={row.mlbam_id} season={row.season}/>}
+  {row.role==='hitter'&&<FallbackProjection data={projectionData}/>}
   {references.length>0&&<details className="summary-report-section summary-source-section"><summary>Alternate Source Statistics</summary><div className="summary-report-body"><div className="table-scroll" role="region" aria-label="Alternate source statistics" tabIndex={0}><table className="summary-arsenal-table summary-reference-table"><thead><tr><th scope="col">Metric</th><th scope="col">Source</th><th scope="col">Value</th></tr></thead><tbody>{references.map(d=><tr key={d.key} title={provenance(row.metrics[d.key],d)}><th scope="row">{summaryLabel(d)}</th><td>{d.source==='fangraphs'?'FanGraphs':d.source==='savant'?'Baseball Savant':'Dashboard calculation'}</td><td>{shown(d)}</td></tr>)}</tbody></table></div></div></details>}
   <p className="summary-snapshot-note">Full-season aggregate statistics.</p>
  </div>

@@ -1,0 +1,35 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {summaryOverview,overviewValue} from '../src/summaryOverview.ts'
+const row={role:'hitter',mlbam_id:10,season:2026,name:'Test',teams:[],arsenal:[],metrics:{
+ fg_wrc_plus:{value:125,status:'published_full_season'},woba_fg_weights:{value:.351,status:'ok'},
+ xwoba:{value:.371,status:'incomplete_source'},decision_plus:{value:112,status:'retrospective_export'},
+ respected_plus:{value:108,status:'not_qualified'}}}
+test('eight approved cards; exact status gates and no inferred comparisons',()=>{
+ const c=summaryOverview(row,null,null)
+ assert.equal(c.length,8)
+ assert.equal(c[0].values[0].value,125)
+ assert.equal(c[1].values[0].value,.351)
+ assert.equal(c[2].values[0].value,null)
+ assert.equal(c[4].values[0].value,112)
+ assert.equal(c[5].values[0].value,null)
+ assert.equal(overviewValue(c[1],.351),'.351')
+ assert.ok(c.every(v=>!('previous' in v)))
+})
+test('swing and projection require matching player, season and model scope',()=>{
+ const swing={mlbam_id:10,season:2026,model_status:'season_side_descriptive',profiles:[{side:'R',contact_rate:110,xwobacon:107},{side:'L',contact_rate:99,xwobacon:null}]}
+ const projection={mlbam_id:10,season:2026,projection_2027:.359}
+ const c=summaryOverview(row,swing,projection)
+ assert.deepEqual(c[6].values,[{side:'L',value:99},{side:'R',value:110}])
+ assert.equal(c[3].values[0].value,.359)
+ assert.equal(summaryOverview(row,{...swing,mlbam_id:11},{...projection,season:2025})[3].values[0].value,null)
+ assert.equal(summaryOverview(row,{...swing,model_status:'not_qualified'},null)[6].values[0].value,null)
+ assert.equal(summaryOverview(row,{...swing,profiles:[swing.profiles[0],swing.profiles[0]]},null)[6].values[0].value,null)
+})
+test('six pitcher cards, missing ERA is not estimated, zero is valid',()=>{
+ const c=summaryOverview({...row,role:'pitcher',metrics:{xera:{value:3.2,status:'ok'},k_minus_bb_pct:{value:0,status:'ok'}}},null,null)
+ assert.equal(c.length,6)
+ assert.equal(c[0].values[0].value,null)
+ assert.equal(c[1].values[0].value,3.2)
+ assert.equal(overviewValue(c[2],0),'0.0%')
+})
