@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {summaryOverview,overviewValue} from '../src/summaryOverview.ts'
+import {summaryOverview,overviewValue,metricHistory} from '../src/summaryOverview.ts'
 import {summaryFindings} from '../src/summaryFindings.ts'
 const row={role:'hitter',mlbam_id:10,season:2026,name:'Test',teams:[],arsenal:[],metrics:{
  fg_wrc_plus:{value:125,status:'published_full_season'},woba_fg_weights:{value:.351,status:'ok'},
@@ -64,4 +64,12 @@ test('findings require a matching qualified metric and are not forced',()=>{
  r.overview_evidence.findings[0].sample=100
  r.overview_evidence.findings[0].value=.21
  assert.equal(summaryFindings(r).strengths.length,0)
+})
+
+test('detailed history uses percentage points and rejects identity or source drift',()=>{
+ const r={...row,metrics:{whiff_pct:{value:.23,status:'ok',source:'hitter_analysis'}},
+ overview_evidence:{role:'hitter',mlbam_id:10,season:2026,values:{},comparisons:{whiff_pct:{current:.23,previous:.25,source:'hitter_analysis',season:2025}}}}
+ assert.equal(metricHistory(r,'whiff_pct','fraction_pct'),'2025: 25.0% (−2.0 pp)')
+ r.overview_evidence.comparisons.whiff_pct.source='other'
+ assert.equal(metricHistory(r,'whiff_pct','fraction_pct'),null)
 })
