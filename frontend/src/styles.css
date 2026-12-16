@@ -675,3 +675,10 @@
  .summary-report-surface .summary-overview-panel[data-role="hitter"] .summary-stat-grid{grid-template-columns:repeat(8,minmax(0,1fr))}
  .summary-report-surface .summary-overview-panel[data-role="pitcher"] .summary-stat-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
 }
+
+/* T1 final alignment: overview cards only. */
+.summary-report-surface .summary-overview-panel .summary-report-stat { text-align: center; align-items: center; }
+.summary-report-surface .summary-overview-panel .summary-report-stat dt,
+.summary-report-surface .summary-overview-panel .summary-report-stat dd,
+.summary-report-surface .summary-overview-panel .summary-report-stat .summary-overview-prior { text-align: center; margin-inline: auto; }
+.summary-report-surface .summary-overview-panel .summary-report-stat .summary-swing-value { justify-content: center; }
