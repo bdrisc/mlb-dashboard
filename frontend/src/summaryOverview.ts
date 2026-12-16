@@ -23,7 +23,7 @@ type SwingProfile={side:'L'|'R';contact_rate:number|null;xwobacon:number|null}
 type SwingData={mlbam_id:number;season:number;profiles:SwingProfile[];model_status:string}
 type ProjectionData={mlbam_id:number;season:number;projection_2027:number|null}
 export type OverviewValue={side?:'L'|'R';value:number|null}
-export type OverviewCard={key:string;label:string;digits:number;suffix?:string;values:OverviewValue[]}
+export type OverviewCard={key:string;label:string;digits:number;suffix?:string;values:OverviewValue[];previous?:{season:number;value:number;change:number}}
 const finite=(value:unknown):value is number=>typeof value==='number'&&Number.isFinite(value)
 function accepted(cell:MetricCell|undefined,spec:Spec):number|null{
  return cell&&spec.statuses.includes(cell.status)&&finite(cell.value)?cell.value:null
@@ -31,10 +31,17 @@ function accepted(cell:MetricCell|undefined,spec:Spec):number|null{
 // Fallback summaries do not carry certified league ranks or per-year qualification
 // receipts. Never infer findings, historical deltas, or percentile colors from them.
 export function summaryOverview(row:SeasonSummary,swing:SwingData|null,projection:ProjectionData|null):OverviewCard[]{
+ const e=row.overview_evidence
+ const evidence=e&&e.role===row.role&&e.mlbam_id===row.mlbam_id&&e.season===row.season?e:undefined
+ const sources:Record<string,string>={fg_wrc_plus:'fangraphs',woba_fg_weights:'hitter_analysis',xwoba:'published_baseball_savant',era:'MLB Stats API',xera:'savant',k_minus_bb_pct:'pitcher_profile'}
  const matchingSwing=row.role==='hitter'&&swing?.mlbam_id===row.mlbam_id&&swing.season===row.season&&swing.model_status==='season_side_descriptive'
  const matchingProjection=row.role==='hitter'&&row.season===2026&&projection?.mlbam_id===row.mlbam_id&&projection.season===row.season
  return (row.role==='hitter'?hitter:pitcher).map(spec=>{
   let values:OverviewValue[]=[{value:accepted(row.metrics[spec.key],spec)}]
+  if(spec.key==='era'){
+   const era=evidence?.values?.era
+   if(era?.source==='MLB Stats API'&&finite(era.value)&&era.value>=0)values=[{value:era.value}]
+  }
   if(spec.key==='forecast_woba')values=[{value:matchingProjection&&finite(projection.projection_2027)?projection.projection_2027:null}]
   if(matchingSwing&&(spec.key==='contact_rate'||spec.key==='xwobacon')){
    const key=spec.key
@@ -44,7 +51,13 @@ export function summaryOverview(row:SeasonSummary,swing:SwingData|null,projectio
     values=[...profiles].sort((a,b)=>a.side.localeCompare(b.side)).map(p=>({side:p.side,value:finite(p[key])?p[key]:null}))
    }
   }
-  return {key:spec.key,label:spec.label,digits:spec.digits,suffix:spec.suffix,values}
+  const card:OverviewCard={key:spec.key,label:spec.label,digits:spec.digits,suffix:spec.suffix,values}
+  const pair=evidence?.comparisons?.[spec.key],v=values[0]?.value,source=sources[spec.key]
+  const actualSource=spec.key==='era'?evidence?.values?.era?.source:row.metrics[spec.key]?.source
+  if(row.season===2026&&pair?.season===2025&&source&&actualSource===source&&pair.source===source&&finite(v)&&finite(pair.current)&&finite(pair.previous)&&Math.abs(v-pair.current)<=1e-9){
+   card.previous={season:2025,value:pair.previous,change:Number((v-pair.previous).toFixed(spec.digits))}
+  }
+  return card
  })
 }
 export function overviewValue(card:OverviewCard,value:number|null){

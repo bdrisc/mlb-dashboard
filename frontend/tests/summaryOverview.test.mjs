@@ -33,3 +33,22 @@ test('six pitcher cards, missing ERA is not estimated, zero is valid',()=>{
  assert.equal(c[1].values[0].value,3.2)
  assert.equal(overviewValue(c[2],0),'0.0%')
 })
+
+
+test('overview evidence must match role, player, season, source and live value',()=>{
+ const r={...row,role:'pitcher',metrics:{xera:{value:3.2,status:'ok',source:'savant'}},
+ overview_evidence:{role:'pitcher',mlbam_id:10,season:2026,
+ values:{era:{value:3.1,source:'MLB Stats API'}},
+ comparisons:{era:{current:3.1,previous:3.5,source:'MLB Stats API',season:2025},
+ xera:{current:3.2,previous:3.9,source:'savant',season:2025}}}}
+ let c=summaryOverview(r,null,null)
+ assert.equal(c[0].values[0].value,3.1)
+ assert.equal(c[0].previous.value,3.5)
+ assert.equal(c[1].previous.value,3.9)
+ r.overview_evidence.comparisons.xera.current=3.3
+ assert.equal(summaryOverview(r,null,null)[1].previous,undefined)
+ r.overview_evidence.mlbam_id=11
+ c=summaryOverview(r,null,null)
+ assert.equal(c[0].values[0].value,null)
+ assert.equal(c[0].previous,undefined)
+})
